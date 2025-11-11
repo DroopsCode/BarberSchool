@@ -1,0 +1,510 @@
+
+
+import { useState } from "react";
+
+const uiText = {
+  pl: {
+    navCourses: "Kursy",
+    navTeam: "Instruktorzy",
+    navGallery: "Galeria",
+    navContact: "Kontakt",
+    heroEyebrow: "Humans Barber School",
+    heroSub: "SZKOLENIA OD ZERA w Humans Barbershop. Codzienna praktyka na prawdziwych klientach i modelach.",
+    heroPrimary: "Zadzwoń teraz",
+    heroSecondary: "Zobacz kursy",
+    coursesTitle: "Wybierz format, który Ci pasuje",
+    fromZeroLabel: "Od zera",
+    proLabel: "Dla barberów",
+    teamTitle: "Uczysz się od ludzi, którzy naprawdę strzygą",
+    galleryTitle: "Prace i klimat Humans",
+    contactTitle: "Chcesz dołączyć? Zrób pierwszy krok",
+    actualTitle: "Aktualnie szkolimy",
+    lastSpots: "Ostatnie miejsca na start 15 stycznia",
+    callNow: "Zadzwoń: ",
+    languageLabel: "PL",
+  },
+  ru: {
+    navCourses: "Курсы",
+    navTeam: "Инструкторы",
+    navGallery: "Галерея",
+    navContact: "Контакты",
+    heroEyebrow: "Humans Barber School",
+    heroSub: "Обучаем с нуля в Humans Barbershop. Максимум практики на реальных клиентах.",
+    heroPrimary: "Позвонить сейчас",
+    heroSecondary: "Смотреть курсы",
+    coursesTitle: "Выбери формат, который подходит тебе",
+    fromZeroLabel: "С нуля",
+    proLabel: "Для барберов",
+    teamTitle: "Ты учишься у мастеров, которые реально стригут",
+    galleryTitle: "Работы и атмосфера Humans",
+    contactTitle: "Хочешь присоединиться? Сделай первый шаг",
+    actualTitle: "Сейчас обучаем",
+    lastSpots: "Последние места на старт 15 января",
+    callNow: "Звонок: ",
+    languageLabel: "RU",
+  },
+};
+
+// =========================
+// 1. DANE DO EDYCJI (łatwe do podmiany)
+// =========================
+
+const heroData = {
+  headlineTop: "Humans Barber School",
+  headlineMain: "Be Human",
+  subtext:
+    "SZKOLENIA OD ZERA w Humans Barbershop. Codzienna praktyka na prawdziwych klientach i modelach.",
+  ctaPrimaryText: "Zadzwoń teraz",
+  ctaPrimaryHref: "tel:+48574268809",
+  ctaSecondaryText: "Zobacz kursy",
+  ctaSecondaryHref: "#kursy",
+  nextStartLabel: "Najbliższy start",
+  nextStartValue: "15 stycznia",
+  bgImage: "/images/IMG_7549.jpg", // główne zdjęcie w tle
+};
+
+const contactInfo = {
+  phone: "+48574268809",
+  cta: "Zadzwoń i zarezerwuj miejsce",
+  buttonText: "Zadzwoń teraz",
+  rating: null,
+  ratingNote: null,
+  nextCourseName: "Od zera do Pro Barbera",
+  locations: [
+    { city: "Kraków — Humans Barbershop", link: "#lokalizacja" },
+  ],
+  instagram: "https://www.instagram.com/humans_barber_shop/",
+  address: "Tadeusza Kościuszki 50, Kraków",
+};
+
+const coursesBeginner = [
+  {
+    title: "Od zera do Pro Barbera",
+    days: 20,
+    hours: 160,
+    models: 30,
+    demos: 8,
+    blurb:
+      "Pełny program od podstaw: fundamenty, fade, broda, styling, praca z klientem. Zajęcia w Humans Barbershop.",
+    link: "#kurs-odzera",
+  },
+];
+
+const coursesPro = [
+  {
+    title: "Warsztaty PRO (wkrótce)",
+    hours: 8,
+    models: null,
+    demos: null,
+    blurb:
+      "Krótki, intensywny blok dla barberów z doświadczeniem. Techniczne dopieszczenie detali.",
+    link: "#pro",
+  },
+];
+
+const team = [
+  {
+    name: "David",
+    role: "Właściciel Humans Barbershop / Master Barber",
+    bio: "7 lat doświadczenia w branży. Twórca Humans Barber School. Stawia na praktykę, ludzkie podejście i czyste rzemiosło.",
+    photos: [
+      "/images/IMG_7547.jpg",
+      "/images/photo_david_mirror.jpg",
+      "/images/photo_david_work.jpg",
+    ],
+  },
+];
+
+const galleryImages = [
+  "/images/IMG_7549.jpg",
+  "/images/IMG_7588.jpg",
+  "/images/IMG_3885.jpg",
+  "/images/IMG_3885-1.jpg",
+  "/images/photo_5994743330182904383_y.jpg",
+  "/images/photo_5994743330182904392_y.jpg",
+];
+
+// =========================
+// 2. MAŁE KOMPONENTY UI
+// =========================
+
+function SectionTitle({ eyebrow, title }) {
+  return (
+    <div className="text-center max-w-xl mx-auto">
+      <p className="uppercase tracking-wide text-[10px] font-semibold text-zinc-400">{eyebrow}</p>
+      <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 leading-tight whitespace-pre-line">{title}</h2>
+    </div>
+  );
+}
+
+function CourseCard({ data, beginner }) {
+  return (
+    <a
+      href={data.link}
+      className="group relative flex flex-col rounded-2xl bg-zinc-900/60 border border-zinc-800 p-6 hover:border-zinc-700 hover:bg-zinc-900 transition-colors shadow-xl"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-xl font-semibold text-zinc-100 group-hover:text-white">{data.title}</h3>
+          <div className="mt-2 flex flex-wrap gap-4 text-xs text-zinc-400">
+            {data.days && (
+              <div className="flex flex-col">
+                <span className="font-semibold text-zinc-100 text-base leading-none">{data.days}</span>
+                <span className="uppercase tracking-wide">dni</span>
+              </div>
+            )}
+            {data.hours && (
+              <div className="flex flex-col">
+                <span className="font-semibold text-zinc-100 text-base leading-none">{data.hours}</span>
+                <span className="uppercase tracking-wide">godzin</span>
+              </div>
+            )}
+            {data.models && (
+              <div className="flex flex-col">
+                <span className="font-semibold text-zinc-100 text-base leading-none">{data.models}</span>
+                <span className="uppercase tracking-wide">modeli</span>
+              </div>
+            )}
+            {data.demos && (
+              <div className="flex flex-col">
+                <span className="font-semibold text-zinc-100 text-base leading-none">{data.demos}</span>
+                <span className="uppercase tracking-wide">demo</span>
+              </div>
+            )}
+          </div>
+        </div>
+        <div
+          className={`text-[10px] uppercase font-semibold tracking-wide rounded-full px-2 py-1 border ${
+            beginner
+              ? "border-emerald-500/20 text-emerald-400 bg-emerald-500/5"
+              : "border-sky-500/20 text-sky-400 bg-sky-500/5"
+          }`}
+        >
+          {beginner ? "od zera" : "pro"}
+        </div>
+      </div>
+
+      <p className="mt-4 text-sm text-zinc-400 leading-relaxed">{data.blurb}</p>
+
+      <span className="mt-6 inline-flex text-sm font-medium text-white bg-zinc-800/70 border border-zinc-700 rounded-xl px-4 py-2 self-start group-hover:bg-white group-hover:text-zinc-900 group-hover:border-white transition-colors">
+        Więcej info →
+      </span>
+    </a>
+  );
+}
+
+function TeamCard({ member }) {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 flex flex-col shadow-xl">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div>
+          <div className="text-lg font-semibold text-white">{member.name}</div>
+          <div className="text-xs uppercase tracking-wide text-zinc-400">{member.role}</div>
+        </div>
+      </div>
+
+      <p className="text-sm text-zinc-400 leading-relaxed mt-4">{member.bio}</p>
+
+      <div className="flex gap-2 mt-6">
+        {member.photos.map((src, idx) => (
+          <button
+            key={idx}
+            className={`relative w-20 h-24 rounded-xl overflow-hidden border ${
+              active === idx ? "border-white" : "border-zinc-700"
+            } bg-zinc-800/50 flex items-center justify-center text-[10px] text-zinc-500`}
+            onClick={() => setActive(idx)}
+          >
+            <img
+              src={src}
+              alt={member.name}
+              className="object-cover absolute inset-0 w-full h-full"
+            />
+            {!src || src.includes("empty") ? "FOTO" : null}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// =========================
+// 3. SEKCJE STRONY
+// =========================
+
+function Hero({ lang }) {
+  return (
+    <section
+      className="relative min-h-[80vh] flex items-center justify-center bg-black text-white overflow-hidden"
+      id="hero"
+    >
+      {/* TŁO ZDJĘCIE */}
+      <div className="absolute inset-0">
+        <img
+          src={heroData.bgImage}
+          alt=""
+          className="w-full h-full object-cover object-center opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black" />
+      </div>
+
+      <div className="relative z-10 max-w-screen-xl w-full px-4 py-24 flex flex-col md:flex-row md:items-end gap-12">
+        {/* LEWA KOLUMNA */}
+        <div className="flex-1 max-w-xl">
+          <div className="text-[10px] uppercase tracking-[0.12em] text-zinc-400 font-semibold">
+            {heroData.headlineTop}
+          </div>
+          <h1 className="mt-4 text-4xl md:text-6xl font-bold text-white leading-[1.05] whitespace-pre-line">
+            {heroData.headlineMain}
+          </h1>
+          <p className="mt-6 text-base text-zinc-300 leading-relaxed max-w-md">
+            {heroData.subtext}
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href={heroData.ctaPrimaryHref}
+              className="inline-flex items-center justify-center rounded-xl bg-white text-zinc-900 text-sm font-medium px-5 py-3 hover:bg-zinc-200"
+            >
+              {heroData.ctaPrimaryText}
+            </a>
+            <a
+              href={heroData.ctaSecondaryHref}
+              className="inline-flex items-center justify-center rounded-xl border border-zinc-600 bg-zinc-900/60 text-white text-sm font-medium px-5 py-3 hover:border-white hover:bg-zinc-900"
+            >
+              {heroData.ctaSecondaryText}
+            </a>
+          </div>
+        </div>
+
+        {/* PRAWA KOLUMNA */}
+        <div className="flex-1 max-w-sm md:text-right">
+          <div className="text-[10px] uppercase tracking-wide text-zinc-400 font-semibold">
+            {heroData.nextStartLabel}
+          </div>
+          <div className="text-white text-2xl font-semibold leading-tight mt-1">
+            {heroData.nextStartValue}
+          </div>
+          <div className="text-zinc-500 text-sm leading-tight mt-1">
+            grupa „{contactInfo.nextCourseName}”
+          </div>
+
+          <div className="mt-6 flex flex-col items-start md:items-end gap-2 text-left md:text-right">
+            <div className="text-white text-xl font-semibold">{contactInfo.phone}</div>
+            <div className="text-zinc-400 text-xs uppercase tracking-wide">{contactInfo.cta}</div>
+            <div className="flex items-center gap-2 text-zinc-400 text-xs">
+              <span className="inline-flex items-center gap-1">★ {contactInfo.rating}</span>
+              <span className="text-zinc-600">•</span>
+              <span>{contactInfo.ratingNote}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Courses({ lang }) {
+  return (
+    <section className="bg-black text-white py-24" id="kursy">
+      <div className="max-w-screen-xl mx-auto px-4 flex flex-col gap-16">
+        <SectionTitle
+          eyebrow="Kursy"
+          title={"Wybierz format,\nktóry Ci pasuje"}
+        />
+
+        {/* OD ZERA */}
+        <div className="flex flex-col gap-8">
+          <div className="text-sm font-medium text-emerald-400 uppercase tracking-wide">Od zera</div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {coursesBeginner.map((c, i) => (
+              <CourseCard key={i} data={c} beginner={true} />
+            ))}
+          </div>
+        </div>
+
+        {/* PRO / MASTERCLASS */}
+        <div className="flex flex-col gap-8">
+          <div className="text-sm font-medium text-sky-400 uppercase tracking-wide">Dla barberów</div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {coursesPro.map((c, i) => (
+              <CourseCard key={i} data={c} beginner={false} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Team({ lang }) {
+  return (
+    <section className="bg-black text-white py-24" id="team">
+      <div className="max-w-screen-xl mx-auto px-4 flex flex-col gap-16">
+        <SectionTitle
+          eyebrow="Instruktorzy"
+          title={"Uczysz się od ludzi,\nktórzy naprawdę strzygą"}
+        />
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {team.map((m, i) => (
+            <TeamCard key={i} member={m} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Gallery({ lang }) {
+  return (
+    <section className="bg-black text-white py-24" id="galeria">
+      <div className="max-w-screen-xl mx-auto px-4 flex flex-col gap-12">
+        <SectionTitle
+          eyebrow="Galeria"
+          title={"Prace kursantów\ni klimat szkoły"}
+        />
+
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {galleryImages.map((src, i) => (
+            <div
+              key={i}
+              className="relative w-full h-40 md:h-64 rounded-xl overflow-hidden bg-zinc-900/60 border border-zinc-800 flex items-center justify-center text-[10px] text-zinc-500"
+            >
+              <img
+                src={src}
+                alt="galeria"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              {(!src || src.includes("empty")) && "FOTO"}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact({ lang }) {
+  return (
+    <section className="bg-black text-white py-24" id="kontakt">
+      <div className="max-w-screen-xl mx-auto px-4 flex flex-col gap-12">
+        <SectionTitle
+          eyebrow="Kontakt"
+          title={"Chcesz dołączyć?\nZrób pierwszy krok"}
+        />
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* BOX: TELEFON */}
+          <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 shadow-xl">
+            <div className="text-xs uppercase tracking-[0.12em] text-zinc-400 font-semibold">Telefon</div>
+            <div className="text-white text-2xl font-semibold mt-2">{contactInfo.phone}</div>
+            <div className="text-zinc-400 text-xs uppercase tracking-wide mt-1">{contactInfo.cta}</div>
+
+            <a
+              href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
+              className="inline-flex mt-6 items-center justify-center rounded-xl bg-white text-zinc-900 text-sm font-medium px-5 py-3 hover:bg-zinc-200"
+            >
+              {contactInfo.buttonText}
+            </a>
+          </div>
+
+          {/* BOX: LOKALIZACJE */}
+          <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+            <div>
+              <div className="text-xs uppercase tracking-[0.12em] text-zinc-400 font-semibold">Lokalizacje</div>
+              <ul className="mt-2 flex flex-col gap-1 text-white text-base font-medium">
+                {contactInfo.locations.map((loc, i) => (
+                  <li key={i}>
+                    <a href={loc.link} className="hover:text-zinc-400">{loc.city}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 text-[10px] text-zinc-500 leading-relaxed">
+              Pomagamy w zatrudnieniu absolwentów. Jeśli serio pracujesz — nie zostajesz bez roboty.
+            </div>
+          </div>
+        </div>
+
+        <div className="text-[10px] text-zinc-600 text-center">
+          © {new Date().getFullYear()} Akademia Barberingu. Wszystkie prawa zastrzeżone.
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// =========================
+// 4. STRONA GŁÓWNA
+// =========================
+
+export default function HumansBarberSchoolLanding() {
+  const [lang, setLang] = useState("pl");
+  const t = uiText[lang];
+
+  return (
+    <main className="bg-gradient-to-b from-black via-zinc-950 to-black font-brand text-white antialiased leading-tight min-h-screen">
+      {/* HEADER */}
+      <header className="sticky top-0 z-30 bg-black/80 backdrop-blur border-b border-zinc-900">
+        <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src="/images/humans-logo.svg" alt="Humans Barber School" className="h-7 w-auto" />
+            <span className="text-xs uppercase tracking-[0.16em] text-zinc-400">Be Human</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-5 text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+            <a href="#kursy" className="hover:text-white">{t.navCourses}</a>
+            <a href="#team" className="hover:text-white">{t.navTeam}</a>
+            <a href="#galeria" className="hover:text-white">{t.navGallery}</a>
+            <a href="#kontakt" className="hover:text-white">{t.navContact}</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setLang("pl")}
+              className={`px-2 py-1 text-[9px] rounded-full border ${
+                lang === "pl" ? "border-white text-white" : "border-zinc-700 text-zinc-500"
+              }`}
+            >
+              PL
+            </button>
+            <button
+              onClick={() => setLang("ru")}
+              className={`px-2 py-1 text-[9px] rounded-full border ${
+                lang === "ru" ? "border-white text-white" : "border-zinc-700 text-zinc-500"
+              }`}
+            >
+              RU
+            </button>
+            <a
+              href="tel:+48574268809"
+              className="hidden sm:inline-flex items-center rounded-full bg-white text-zinc-900 text-[10px] font-semibold px-3 py-1.5 hover:bg-zinc-200"
+            >
+              Call
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* STRONA */}
+      <Hero lang={lang} />
+      <section className="bg-black py-6">
+        <div className="max-w-screen-xl mx-auto px-4 grid gap-4 md:grid-cols-[2fr,1fr]">
+          <div className="bg-white text-zinc-900 rounded-2xl px-4 py-3 text-[11px] flex items-center justify-between">
+            <div className="font-semibold uppercase tracking-[0.16em]">{t.actualTitle}</div>
+            <div className="text-[10px] text-zinc-600">Humans Barbershop, {contactInfo.address}</div>
+          </div>
+          <div className="bg-zinc-900 rounded-2xl px-4 py-3 text-[10px] text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+            {t.lastSpots}
+          </div>
+        </div>
+      </section>
+      <Courses lang={lang} />
+      <Team lang={lang} />
+      <Gallery lang={lang} />
+      <Contact lang={lang} />
+    </main>
+  );
+}
+
+
